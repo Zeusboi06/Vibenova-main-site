@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vibenova.in/sitemap.xml
+Sitemap: https://www.vibenova.in/sitemap.xml

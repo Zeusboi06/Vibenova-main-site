@@ -483,15 +483,18 @@ document.addEventListener("DOMContentLoaded", () => {
           topFixes.length
             ? `<div class="fixes-list">
                 ${topFixes
-                  .map(
-                    (fx, i) => `
+                  .map((fx, i) => {
+                    const isAuto = fx.tab === "automations";
+                    const href = isAuto ? "#enquiry" : "#pricing";
+                    const attr = isAuto ? "" : `data-fix-tab="${fx.tab}"`;
+                    return `
                   <div class="fix-item">
                     <h4>${i + 1}. ${fx.title}</h4>
                     <p><strong>Quick win today:</strong> ${fx.free_quick_win}</p>
-                    <a href="#pricing" class="fix-service-link" data-fix-tab="${fx.tab}">See ${fx.related_service} &rarr;</a>
+                    <a href="${href}" class="fix-service-link" ${attr}>See ${fx.related_service} &rarr;</a>
                   </div>
-                `
-                  )
+                `;
+                  })
                   .join("")}
               </div>`
             : `<p class="meter-band" style="margin-bottom:1rem;">Your core foundations look solid across the board.</p>`
@@ -659,7 +662,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.addEventListener("click", () => {
         if (!state.started) {
           state.started = true;
-          window.vibeNovaTrack("audit_start");
+          window.vibeNovaTrack?.("audit_start", { entry_point: window.location.pathname });
         }
         state.businessType = btn.getAttribute("data-btype");
         saveState();
@@ -731,12 +734,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.getElementById("audit-next-btn")?.addEventListener("click", () => {
-      window.vibeNovaTrack("audit_step_complete", { step: state.step });
+      window.vibeNovaTrack?.("audit_step_complete", { step: state.step });
       state.step = Math.min(6, state.step + 1);
       if (state.step === 6 && !state.completed) {
         state.completed = true;
         const { overall, biggestGap } = computeScores();
-        window.vibeNovaTrack("audit_complete", { band: getBand(overall), biggestGap });
+        window.vibeNovaTrack?.("audit_complete", {
+          overall_band: getBand(overall),
+          biggest_gap: biggestGap,
+        });
       }
       saveState();
       render();
@@ -792,7 +798,12 @@ document.addEventListener("DOMContentLoaded", () => {
         fallbackEl.hidden = true;
 
         const { pillarScores, overall, biggestGap, topFixes } = computeScores();
+        const overallBand = getBand(overall);
+        const utm =
+          typeof window.vibeNovaGetAttribution === "function" ? window.vibeNovaGetAttribution() : {};
+
         const payload = {
+          source: "audit",
           name: nameEl.value.trim(),
           businessName: bizEl.value.trim(),
           whatsapp: waEl.value.trim(),
@@ -800,34 +811,41 @@ document.addEventListener("DOMContentLoaded", () => {
           link: document.getElementById("lead-link")?.value.trim() || "",
           website_hp: document.getElementById("lead-hp")?.value || "",
           businessType: state.businessType,
+          selectedPlan: state.selectedPlan,
           answers: { ...state.answers, channels: state.channels },
           pillarScores,
           overall,
+          overallBand,
           biggestGap,
           topFixes,
+          utm,
           referrer: document.referrer || window.location.href,
           timestamp: new Date().toISOString(),
           consent: true,
         };
 
         try {
-          const res = await fetch("/api/audit", {
+          const res = await fetch("/api/lead", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
           });
           if (!res.ok) throw new Error("Request failed");
 
-          window.vibeNovaTrack("audit_lead_submit", { biggestGap, overall });
+          window.vibeNovaTrack?.("generate_lead", {
+            lead_source: "audit",
+            business_type: state.businessType || "Not specified",
+            overall_band: overallBand,
+          });
           feedbackEl.className = "form-feedback success";
           feedbackEl.innerHTML = `
             <p>Thanks, ${payload.name}. Your audit request has been received.</p>
-            <p style="font-weight:500;margin-top:0.35rem;">VibeNova will review your links and send your detailed report shortly.</p>
+            <p style="font-weight:500;margin-top:0.35rem;">VibeNova will review your links and send your detailed report within 1 business hour.</p>
           `;
           feedbackEl.hidden = false;
           submitBtn.textContent = "Request Sent";
         } catch {
-          window.vibeNovaTrack("audit_lead_error");
+          window.vibeNovaTrack?.("audit_lead_error");
           feedbackEl.className = "form-feedback error";
           feedbackEl.textContent =
             "Could not reach the audit server right now. Please retry or send your results directly on WhatsApp below.";

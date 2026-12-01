@@ -366,7 +366,17 @@
 
 .cs-footer-socials {
   display: flex;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 720px) {
+  .cs-footer-socials {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
 }
 
 /* --- Divider line ---------------------------------------------------------- */

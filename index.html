@@ -3,20 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Google tag (gtag.js / GTM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XXCGCBS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <title>VibeNova — Digital Growth Agency | Your Business Deserves to Be Found</title>
   <meta name="description" content="VibeNova builds websites, content systems, local visibility, search growth, and automations that help businesses turn attention into action." />
-  <link rel="canonical" href="https://vibenova.in/" />
+  <link rel="canonical" href="https://www.vibenova.in/" />
   <meta name="theme-color" content="#080808" />
 
   <!-- Open Graph & Twitter -->
+  <meta property="og:site_name" content="VibeNova" />
   <meta property="og:title" content="VibeNova — Your Business Deserves to Be Found" />
   <meta property="og:description" content="VibeNova builds websites, content systems, local visibility, search growth, and automations that help businesses turn attention into action." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vibenova.in/" />
-  <meta property="og:image" content="https://vibenova.in/favicon.svg" />
+  <meta property="og:url" content="https://www.vibenova.in/" />
+  <meta property="og:image" content="https://www.vibenova.in/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VibeNova — Your Business Deserves to Be Found" />
   <meta name="twitter:description" content="VibeNova builds websites, content systems, local visibility, search growth, and automations that help businesses turn attention into action." />
+  <meta name="twitter:image" content="https://www.vibenova.in/og-image.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Progressive Enhancement Flag -->
@@ -34,8 +48,12 @@
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "VibeNova",
-    "url": "https://vibenova.in/",
+    "url": "https://www.vibenova.in/",
+    "email": "growth@vibenova.in",
     "description": "Digital growth agency building websites, content systems, local visibility, search growth, and automations.",
+    "sameAs": [
+      "https://www.instagram.com/vibenova.media"
+    ],
     "areaServed": {
       "@type": "City",
       "name": "Bengaluru"
@@ -223,7 +241,7 @@
             <div class="enquiry-wa-box">
               <span class="enquiry-label-dark">PREFER WHATSAPP?</span>
               <p>Start a faster conversation directly with the founder.</p>
-              <a href="https://wa.me/916363609485?text=Hi%20VibeNova%2C%20I%20have%20a%20workflow%20in%20mind%20and%20would%20love%20to%20chat." target="_blank" rel="noopener noreferrer" class="btn btn-black automations-wa-btn">
+              <a href="https://wa.me/916363609485?text=Hi%20VibeNova%2C%20I%20have%20a%20workflow%20in%20mind%20and%20would%20love%20to%20chat." target="_blank" rel="noopener noreferrer" class="btn btn-black automations-wa-btn" data-contact-link="whatsapp" data-wa-message="Hi VibeNova, I have a workflow in mind and would love to chat." data-location="enquiry_section">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="flex-shrink:0"><path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.08-1.33a9.96 9.96 0 0 0 4.95 1.31h.01c5.52 0 10.02-4.5 10.02-10.03C22.06 6.5 17.56 2 12.03 2Zm5.83 14.23c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.02-1.31-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.18 1.43Z"/></svg>
                 Chat on WhatsApp &rarr;
               </a>
@@ -234,6 +252,10 @@
             <span class="contact-label">SEND AN ENQUIRY</span>
             <h3>Tell us what you need</h3>
             <form class="automations-form" id="automations-form" novalidate>
+              <div class="hp-field" aria-hidden="true">
+                <label for="enquiry-hp">Website</label>
+                <input type="text" id="enquiry-hp" name="website_hp" tabindex="-1" autocomplete="off" />
+              </div>
               <div class="enquiry-field">
                 <label for="enquiry-name">Your Name</label>
                 <input type="text" id="enquiry-name" name="name" placeholder="Name" required autocomplete="name" />
@@ -248,6 +270,9 @@
               </div>
               <button type="submit" class="btn btn-gold btn-full">Send enquiry &rarr;</button>
               <p class="automations-form-status" aria-live="polite" role="status"></p>
+              <div class="automations-form-fallback" hidden>
+                <a href="https://wa.me/916363609485?text=Hi%20VibeNova%2C%20I%20have%20an%20enquiry." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-full" data-contact-link="whatsapp" data-location="enquiry_fallback">Send via WhatsApp instead &rarr;</a>
+              </div>
             </form>
           </div>
         </div>
@@ -688,24 +713,52 @@
           <span class="wordmark-vibe">VIBE</span><span class="wordmark-nova">NOVA</span>
         </a>
         <p>Digital systems for businesses that want to be found.</p>
-        <div class="footer-socials" aria-label="VibeNova Social Links">
-          <a href="https://wa.me/916363609485" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="VibeNova on WhatsApp" data-track="whatsapp_click">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.08-1.33a9.96 9.96 0 0 0 4.95 1.31h.01c5.52 0 10.02-4.5 10.02-10.03C22.06 6.5 17.56 2 12.03 2Zm5.83 14.23c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.02-1.31-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.18 1.43Z"/>
-            </svg>
+        <div class="footer-socials" aria-label="VibeNova Contact &amp; Social Links">
+          <a href="https://wa.me/916363609485?text=Hi%20VibeNova%2C%20I%20would%20like%20to%20discuss%20digital%20growth%20for%20my%20business."
+             target="_blank"
+             rel="noopener noreferrer"
+             class="footer-contact-item"
+             aria-label="Chat with VibeNova on WhatsApp"
+             data-contact-link="whatsapp"
+             data-location="footer"
+             data-track="whatsapp_click">
+            <span class="social-icon-btn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.08-1.33a9.96 9.96 0 0 0 4.95 1.31h.01c5.52 0 10.02-4.5 10.02-10.03C22.06 6.5 17.56 2 12.03 2Zm5.83 14.23c-.25.7-1.45 1.34-2.01 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.02-1.31-4.99-4.35-5.14-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.46 1.51.3.15.48.13.66-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.67-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.07.13.07.73-.18 1.43Z"/>
+              </svg>
+            </span>
+            <span>+91 63636 09485</span>
           </a>
-          <a href="mailto:growth@vibenova.in" class="social-icon-btn" aria-label="Email VibeNova at growth@vibenova.in">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
+          <a href="mailto:growth@vibenova.in?subject=Growth%20Enquiry%20%E2%80%94%20VibeNova"
+             class="footer-contact-item"
+             aria-label="Email VibeNova at growth@vibenova.in"
+             data-contact-link="email"
+             data-location="footer"
+             data-track="email_click">
+            <span class="social-icon-btn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <span>growth@vibenova.in</span>
           </a>
-          <a href="https://www.instagram.com/vibenova.media?knvt=MWc0cmsybzQ5cmxvYw%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="VibeNova on Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
+          <a href="https://www.instagram.com/vibenova.media"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="footer-contact-item"
+             aria-label="Follow VibeNova on Instagram"
+             data-contact-link="instagram"
+             data-location="footer"
+             data-track="instagram_click">
+            <span class="social-icon-btn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </span>
+            <span>@vibenova.media</span>
           </a>
         </div>
       </div>
@@ -756,6 +809,7 @@
      target="_blank"
      rel="noopener noreferrer"
      aria-label="Chat with VibeNova on WhatsApp"
+     data-location="floating_button"
      data-track="whatsapp_click">
     <span class="floating-wa-tooltip" role="tooltip">Chat on WhatsApp</span>
     <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -782,6 +836,7 @@
     </div>
   </dialog>
 
+  <script src="site-config.js" defer></script>
   <script src="script.js" defer></script>
   <script src="motion.js" defer></script>
   <script src="audit.js" defer></script>

@@ -1,11 +1,12 @@
 /* Core Navigation, Pricing Tabs, Privacy Modal, Analytics & A/B Positioning */
-window.vibeNovaTrack = function (eventName, params = {}) {
-  const payload = { event: eventName, ...params, timestamp: Date.now() };
-  if (Array.isArray(window.dataLayer)) {
-    window.dataLayer.push(payload);
+const safeTrack = (name, params = {}) => {
+  if (typeof window.track === "function") {
+    window.track(name, params);
   }
-  window.dispatchEvent(new CustomEvent("vibenova:analytics", { detail: payload }));
 };
+if (typeof window.vibeNovaTrack !== "function") {
+  window.vibeNovaTrack = safeTrack;
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   // 0. A/B-ready positioning (?focus=auto switches to niche-first copy)
@@ -155,10 +156,11 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 5. Automations contact form
+  // 5. Automations / Direct Enquiry Form
   const automationsForm = document.getElementById("automations-form");
   if (automationsForm) {
     const statusEl = automationsForm.querySelector(".automations-form-status");
+    const fallbackEl = automationsForm.querySelector(".automations-form-fallback");
 
     function setStatus(msg, isError = false) {
       if (!statusEl) return;
@@ -168,12 +170,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     automationsForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = automationsForm.querySelector("[name='name']").value.trim();
-      const email = automationsForm.querySelector("[name='email']").value.trim();
-      const enquiry = automationsForm.querySelector("[name='enquiry']").value.trim();
+      const name = automationsForm.querySelector("[name='name']")?.value.trim() || "";
+      const email = automationsForm.querySelector("[name='email']")?.value.trim() || "";
+      const enquiry = automationsForm.querySelector("[name='enquiry']")?.value.trim() || "";
+      const hp = automationsForm.querySelector("[name='website_hp']")?.value || "";
 
       if (!name || !email || !enquiry) {
-        setStatus("Please fill in all fields.", true);
+        setStatus("Please fill in your name, email, and project details.", true);
         return;
       }
 
@@ -184,9 +187,12 @@ document.addEventListener("DOMContentLoaded", () => {
         submitBtn.textContent = "Sending…";
       }
       setStatus("");
+      if (fallbackEl) fallbackEl.hidden = true;
+
+      const utm = typeof window.vibeNovaGetAttribution === "function" ? window.vibeNovaGetAttribution() : {};
 
       try {
-        const res = await fetch("/api/audit", {
+        const res = await fetch("/api/lead", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -194,23 +200,34 @@ document.addEventListener("DOMContentLoaded", () => {
             name,
             email,
             enquiry,
+            website_hp: hp,
+            utm,
+            referrer: document.referrer || window.location.href,
           }),
         });
 
-        if (res.ok) {
-          setStatus("Enquiry sent — we will be in touch shortly.");
-          automationsForm.reset();
-        } else {
-          throw new Error("Server error");
-        }
+        if (!res.ok) throw new Error("Server error");
+
+        safeTrack("generate_lead", {
+          lead_source: "enquiry_form",
+          business_type: "Direct Enquiry",
+        });
+        setStatus("Enquiry received — VibeNova will reply within 1 business hour.");
+        automationsForm.reset();
       } catch {
-        // Fallback: open mailto
-        const subject = encodeURIComponent("Automation Enquiry — VibeNova");
-        const body = encodeURIComponent(
-          `Name: ${name}\nEmail: ${email}\n\nEnquiry:\n${enquiry}`
+        setStatus(
+          "Could not reach our server right now. Please retry or send this directly on WhatsApp below.",
+          true
         );
-        window.location.href = `mailto:growth@vibenova.in?subject=${subject}&body=${body}`;
-        setStatus("Opening your email client…");
+        if (fallbackEl) {
+          const waBtn = fallbackEl.querySelector("a");
+          if (waBtn && window.VIBENOVA_CONFIG?.CONTACT) {
+            waBtn.href = window.VIBENOVA_CONFIG.CONTACT.whatsappUrl(
+              `Hi VibeNova, my name is ${name} (${email}). Enquiry: ${enquiry}`
+            );
+          }
+          fallbackEl.hidden = false;
+        }
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;

@@ -1433,9 +1433,31 @@ section {
 
 .footer-socials {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.footer-contact-item {
+  display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  color: var(--text-muted-light);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color var(--dur-fast) var(--ease-out);
+  border-radius: 999px;
+}
+
+.footer-contact-item:hover {
+  color: var(--text-light);
+}
+
+.footer-contact-item:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
 }
 
 .social-icon-btn {
@@ -1444,19 +1466,27 @@ section {
   justify-content: center;
   width: 44px;
   height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--bg-card-dark);
   border: 1px solid var(--gold-border);
-  color: var(--text-light);
+  color: var(--gold-bright);
   text-decoration: none;
-  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 
-.social-icon-btn:hover {
+.social-icon-btn:hover,
+.footer-contact-item:hover .social-icon-btn {
   transform: translateY(-2px);
   border-color: var(--gold-bright);
   color: #080808;
   background-color: var(--gold-bright);
+  box-shadow: 0 6px 20px rgba(229, 193, 88, 0.3);
+}
+
+.social-icon-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
 }
 
 .footer-right {

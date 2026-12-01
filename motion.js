@@ -120,10 +120,10 @@ document.addEventListener("DOMContentLoaded", () => {
             else link.removeAttribute("aria-current");
           });
           if (floatingWa) {
-            const msg = encodeURIComponent(
-              `Hi VibeNova, I was looking at the ${id} section on your website and would like to chat.`
-            );
-            floatingWa.href = `https://wa.me/916363609485?text=${msg}`;
+            const msg = `Hi VibeNova, I was looking at the ${id} section on your website and would like to chat.`;
+            floatingWa.href = window.VIBENOVA_CONFIG?.CONTACT
+              ? window.VIBENOVA_CONFIG.CONTACT.whatsappUrl(msg)
+              : `https://wa.me/916363609485?text=${encodeURIComponent(msg)}`;
           }
         });
       },
