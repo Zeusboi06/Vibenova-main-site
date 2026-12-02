@@ -144,11 +144,11 @@
   }
 
   function mountMobileStickyCta() {
-    if (path.includes("thank-you")) return;
+    if (path.includes("thank-you") || path.startsWith("/audit/results")) return;
     if (document.querySelector(".mobile-sticky-cta")) return;
 
     const waUrl = CONTACT ? CONTACT.whatsappUrl() : "https://wa.me/916363609485";
-    const auditTarget = path === "/" || path === "/index.html" ? "#audit" : path === "/audit" ? "#audit-card" : "/audit";
+    const auditTarget = path === "/audit" ? "#audit-wizard-root" : "/audit";
 
     const bar = document.createElement("div");
     bar.className = "mobile-sticky-cta";
