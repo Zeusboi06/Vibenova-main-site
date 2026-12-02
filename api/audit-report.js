@@ -108,15 +108,17 @@ async function createNotionAuditLead({ report, session, resultUrl, supabaseRecor
 
   let res = await postPage(primaryProps);
   if (res.status === 400) {
-    // 2. Fallback compatible with existing VibeNova CRM database properties (Lead, Stage, Contact Name, etc.)
+    // 2. Fallback compatible with existing VibeNova "Leads" database properties
     const fallbackProps = {
       Lead: { title: [{ text: { content: report.business_name.slice(0, 180) } }] },
       Stage: { select: { name: "New" } },
-      Industry: { select: { name: String(session.business_type || "Other").slice(0, 90) } },
+      Industry: { rich_text: [{ text: { content: String(session.business_type || "Other").slice(0, 90) } }] },
       "Contact Name": { rich_text: [{ text: { content: report.name.slice(0, 180) } }] },
+      Email: { email: report.email },
       Phone: { phone_number: report.phone.slice(0, 40) },
       "Next Action": { select: { name: "Send audit report" } },
-      "Last contacted": { date: { start: new Date().toISOString().slice(0, 10) } },
+      "Last contactd": { date: { start: new Date().toISOString().slice(0, 10) } },
+      Notes: { rich_text: [{ text: { content: `Score: ${session.overall_score}/100 (${session.maturity_band}) | Gap: ${session.biggest_gap}`.slice(0, 1800) } }] },
     };
     if (report.website_url) {
       fallbackProps.Website = { url: report.website_url };

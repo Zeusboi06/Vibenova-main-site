@@ -269,11 +269,15 @@ export default async function handler(req, res) {
   const baseProperties = {
     Lead: { title: [{ text: { content: leadTitle.slice(0, 180) } }] },
     Stage: { select: { name: "New" } },
-    Industry: { select: { name: businessType.slice(0, 90) } },
+    Industry: { rich_text: [{ text: { content: businessType.slice(0, 90) } }] },
     "Contact Name": { rich_text: [{ text: { content: name.slice(0, 180) } }] },
     "Next Action": { select: { name: isEnquiry ? "Follow up enquiry" : "Send audit report" } },
-    "Last contacted": { date: { start: todayIso } },
+    "Last contactd": { date: { start: todayIso } },
   };
+
+  if (email) {
+    baseProperties.Email = { email };
+  }
 
   if (whatsapp) {
     baseProperties.Phone = { phone_number: whatsapp.slice(0, 40) };
