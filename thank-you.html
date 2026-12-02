@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Google tag (gtag.js / GTM) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5XXCGCBS"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>Thank You | VibeNova</title>
+  <meta name="description" content="Confirmation that VibeNova has received your audit or enquiry request." />
+  <meta name="theme-color" content="#080808" />
+
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Fonts & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="top" data-shared-header></header>
+
+  <main id="main-content">
+    <section class="subpage-section section-dark">
+      <div class="container">
+        <div class="thank-you-card">
+          <p class="eyebrow">Request Confirmed</p>
+          <h1 id="ty-heading">Your request is <em>in.</em></h1>
+          <p id="ty-summary" style="color:var(--text-muted-light);margin-top:0.75rem;">
+            Thank you for reaching out to VibeNova. Your details have been logged and the founder has been notified.
+          </p>
+
+          <ul class="next-steps-list">
+            <li>
+              <span class="next-step-badge">1</span>
+              <span><strong>Review within 1 business hour:</strong> During working hours (Mon&ndash;Sat, 10 AM&ndash;7 PM IST), your links and notes are reviewed directly by the founder.</span>
+            </li>
+            <li>
+              <span class="next-step-badge">2</span>
+              <span><strong>Clear next actions:</strong> You receive practical observations and priorities — never a generic template pitch.</span>
+            </li>
+            <li>
+              <span class="next-step-badge">3</span>
+              <span><strong>Fastest line:</strong> If you want to share screenshots or talk right away, start the WhatsApp thread below.</span>
+            </li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/916363609485?text=Hi%20VibeNova%2C%20I%20just%20submitted%20my%20request%20on%20the%20website%20and%20wanted%20to%20follow%20up."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-gold"
+               data-contact-link="whatsapp"
+               data-wa-message="Hi VibeNova, I just submitted my request on the website and wanted to follow up."
+               data-location="thank_you"
+               data-track="whatsapp_click">
+              Continue on WhatsApp &rarr;
+            </a>
+            <a href="/#work" class="btn btn-outline-light">See Selected Work</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-black" data-shared-footer></footer>
+
+  <script>
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const src = p.get("source");
+      const h = document.getElementById("ty-heading");
+      const s = document.getElementById("ty-summary");
+      if (src === "audit" && h && s) {
+        h.innerHTML = "Your growth audit request is <em>in.</em>";
+        s.textContent = "We received your audit snapshot and links. VibeNova will review what customers see online and reply with your full walkthrough within 1 business hour.";
+      }
+    })();
+  </script>
+  <script src="/site-config.js" defer></script>
+  <script src="/layout.js" defer></script>
+  <script src="/script.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>

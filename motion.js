@@ -196,7 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
         trigger.setAttribute("aria-expanded", "true");
         const panel = document.getElementById(trigger.getAttribute("aria-controls"));
         panel?.classList.add("is-open");
-        window.vibeNovaTrack("faq_open", { question: trigger.textContent.trim() });
+        window.vibeNovaTrack?.("faq_open", {
+          question_id: trigger.id || trigger.getAttribute("aria-controls") || "faq",
+        });
       }
     });
   });

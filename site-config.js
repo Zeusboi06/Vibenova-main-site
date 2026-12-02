@@ -23,10 +23,11 @@
     },
   };
 
-  // Founder Google Tag / GTM container & optional direct GA4 Measurement ID.
+  // Founder Google Tag / GTM container & optional direct GA4 Measurement ID / Clarity Project ID.
   const ANALYTICS = {
     GTM_ID: "GTM-5XXCGCBS",
     MEASUREMENT_ID: "",
+    CLARITY_ID: "",
     debugParam: "debug_mode",
   };
 
@@ -201,5 +202,32 @@
       });
     }
     window.addEventListener("scroll", checkScrollDepth, { passive: true });
+
+    // Privacy masking for Microsoft Clarity (if enabled by founder)
+    document.querySelectorAll("form, input, textarea, select, #instant-audit-root").forEach((el) => {
+      el.setAttribute("data-clarity-mask", "true");
+    });
+
+    if (/^[a-z0-9]{6,20}$/i.test(ANALYTICS.CLARITY_ID)) {
+      const loadClarity = () => {
+        (function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              (c[a].q = c[a].q || []).push(arguments);
+            };
+          t = l.createElement(r);
+          t.async = 1;
+          t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0];
+          y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", ANALYTICS.CLARITY_ID);
+      };
+      if ("requestIdleCallback" in window) {
+        window.addEventListener("load", () => requestIdleCallback(loadClarity, { timeout: 2500 }));
+      } else {
+        window.addEventListener("load", () => setTimeout(loadClarity, 1200));
+      }
+    }
   });
 })();

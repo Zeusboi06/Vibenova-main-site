@@ -2008,3 +2008,216 @@ section {
 
 /* --- btn-outline-light variant (used in hero + final CTA) ----------------- */
 /* already defined in core CSS; no duplicate needed */
+
+/* ==========================================================================
+   PHASE 1 — Mobile Sticky CTA Bar & Dedicated Subpage Components
+   ========================================================================== */
+
+/* --- Mobile Sticky CTA Bar (shown <= 720px, hides on keyboard/modal/footer) */
+.mobile-sticky-cta {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  body.has-mobile-sticky .floating-wa {
+    display: none;
+  }
+
+  .mobile-sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 88;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 0.65rem;
+    padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+    background: rgba(8, 8, 8, 0.96);
+    border-top: 1px solid var(--gold-border);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
+    transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out);
+  }
+
+  .mobile-sticky-cta.is-hidden {
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .mobile-sticky-btn {
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.88rem;
+    text-align: center;
+  }
+}
+
+/* --- Subpage Layout Helpers (/audit, /contact, /privacy, /thank-you, /about, /404) */
+.site-header {
+  min-height: var(--header-h);
+}
+
+.subpage-hero {
+  padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 5vw, 64px);
+}
+
+.subpage-hero-inner {
+  max-width: 740px;
+}
+
+.subpage-sub {
+  color: var(--text-muted-light);
+  font-size: clamp(1rem, 1.5vw, 1.14rem);
+  max-width: 58ch;
+  margin-top: 1rem;
+}
+
+.subpage-section {
+  padding: var(--section-pad) 0;
+}
+
+/* --- Contact Page ---------------------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.contact-channels {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.contact-channel-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--bg-card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: var(--radius-md);
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.contact-channel-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-main);
+}
+
+.contact-channel-meta strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--text-dark);
+}
+
+.contact-channel-meta span {
+  font-size: 0.86rem;
+  color: var(--text-muted-dark);
+}
+
+.contact-reply-box {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border-left: 3px solid var(--gold-main);
+  background: rgba(200, 157, 60, 0.08);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.92rem;
+  color: var(--text-muted-dark);
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Editorial Prose (/privacy, /about) ------------------------------------ */
+.prose-wrap {
+  max-width: 740px;
+}
+
+.prose-block + .prose-block {
+  margin-top: 2.5rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--border-cream);
+}
+
+.prose-block h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.prose-block p,
+.prose-block li {
+  color: var(--text-muted-dark);
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.prose-block p + p {
+  margin-top: 0.85rem;
+}
+
+.prose-list {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.prose-list li {
+  padding-left: 1.35rem;
+  position: relative;
+}
+
+.prose-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--gold-deep);
+  font-weight: 700;
+}
+
+/* --- Thank You & 404 Cards ------------------------------------------------- */
+.thank-you-card {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--bg-card-dark);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+}
+
+.next-steps-list {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0 2rem;
+}
+
+.next-steps-list li {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  color: var(--text-muted-light);
+  font-size: 0.96rem;
+}
+
+.next-step-badge {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  color: var(--gold-bright);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

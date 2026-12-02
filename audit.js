@@ -840,10 +840,13 @@ document.addEventListener("DOMContentLoaded", () => {
           feedbackEl.className = "form-feedback success";
           feedbackEl.innerHTML = `
             <p>Thanks, ${payload.name}. Your audit request has been received.</p>
-            <p style="font-weight:500;margin-top:0.35rem;">VibeNova will review your links and send your detailed report within 1 business hour.</p>
+            <p style="font-weight:500;margin-top:0.35rem;">Redirecting to confirmation&hellip;</p>
           `;
           feedbackEl.hidden = false;
           submitBtn.textContent = "Request Sent";
+          setTimeout(() => {
+            window.location.assign("/thank-you?source=audit");
+          }, 350);
         } catch {
           window.vibeNovaTrack?.("audit_lead_error");
           feedbackEl.className = "form-feedback error";
