@@ -54,3 +54,10 @@ create index if not exists idx_audit_report_requests_session
 -- Do NOT grant anon/public select or insert policies.
 alter table public.audit_sessions enable row level security;
 alter table public.audit_report_requests enable row level security;
+
+revoke all on table public.audit_sessions from anon, authenticated;
+revoke all on table public.audit_report_requests from anon, authenticated;
+
+grant usage on schema public to service_role;
+grant all on table public.audit_sessions to service_role;
+grant all on table public.audit_report_requests to service_role;
