@@ -2691,3 +2691,46 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   PHASE 2 — Service Money Pages, Breadcrumbs & Internal Link Rows
+   ========================================================================== */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-muted-light);
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.service-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  align-items: center;
+  margin-top: auto;
+}
+
+.related-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .related-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
