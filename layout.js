@@ -25,8 +25,9 @@
 
         <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
           <a href="/#services" class="nav-link">Services</a>
-          <a href="/#work" class="nav-link">Work</a>
+          <a href="/work" class="nav-link"${navCurrentAttr("/work")}>Work</a>
           <a href="/#pricing" class="nav-link">Pricing</a>
+          <a href="/resources" class="nav-link"${navCurrentAttr("/resources")}>Resources</a>
           <a href="/about" class="nav-link"${navCurrentAttr("/about")}>About</a>
           <a href="/contact" class="nav-link"${navCurrentAttr("/contact")}>Contact</a>
           <a href="/audit" class="btn btn-gold btn-sm nav-cta"${navCurrentAttr("/audit")} data-track="nav_cta">Free Growth Audit</a>
@@ -106,8 +107,9 @@
         <div class="footer-right">
           <nav class="footer-links" aria-label="Footer Navigation">
             <a href="/#services">Services</a>
-            <a href="/#work">Work</a>
+            <a href="/work">Work</a>
             <a href="/#pricing">Pricing</a>
+            <a href="/resources">Resources</a>
             <a href="/about">About</a>
             <a href="/contact">Contact</a>
             <a href="/audit">Free Growth Audit</a>

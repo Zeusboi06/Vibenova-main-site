@@ -26,19 +26,9 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.vibenova.in/contact</loc>
+    <loc>https://www.vibenova.in/work</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.vibenova.in/about</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.vibenova.in/privacy</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://www.vibenova.in/work/sholay</loc>
@@ -54,5 +44,40 @@
     <loc>https://www.vibenova.in/work/pakelo-india</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/resources</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/resources/how-much-does-a-website-cost-in-bengaluru</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/resources/google-business-profile-checklist-bengaluru</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/resources/local-seo-basics-for-bengaluru-businesses</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/contact</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/about</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.vibenova.in/privacy</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>
