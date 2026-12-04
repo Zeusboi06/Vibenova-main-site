@@ -247,4 +247,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
   bindEnquiryForm(document.getElementById("automations-form"), "automations-form", "enquiry");
   bindEnquiryForm(document.getElementById("contact-form"), "contact", "contact");
+
+  // 6. Goal Selector Highlighting
+  document.querySelectorAll("[data-goal-target]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const targetId = chip.getAttribute("data-goal-target");
+      document.querySelectorAll(".service-bundle").forEach((b) => b.classList.remove("is-highlighted"));
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (targetEl) {
+        targetEl.classList.add("is-highlighted");
+        setTimeout(() => targetEl.classList.remove("is-highlighted"), 1800);
+      }
+    });
+  });
+
+  // 7. Self-Serve Enquiry Checklist (In-Memory Only — Stores Nothing)
+  const checklistRoot = document.getElementById("enquiry-checklist-root");
+  const checklistScoreVal = document.getElementById("checklist-score-val");
+  const checklistScoreNote = document.getElementById("checklist-score-note");
+  if (checklistRoot) {
+    const CHECKLIST_ITEMS = [
+      "Do you send a first reply within 15 minutes during business hours?",
+      "Do new enquiries automatically receive a confirmation or qualifying question?",
+      "Are missed calls followed up automatically by WhatsApp or SMS?",
+      "Do you chase enquiries that went quiet after 48 hours?",
+      "Are no-shows for booked calls or visits followed up to reschedule?",
+      "Do website, Google, and Instagram enquiries land in one tracked list?",
+      "Do you record which channel each enquiry came from?",
+      "Do you send a Google review link on WhatsApp after completing a job?",
+    ];
+    const checkedState = new Array(CHECKLIST_ITEMS.length).fill(false);
+
+    function updateChecklistScore() {
+      const score = checkedState.filter(Boolean).length;
+      if (checklistScoreVal) checklistScoreVal.textContent = String(score);
+      if (checklistScoreNote) {
+        if (score <= 2) {
+          checklistScoreNote.textContent = "Enquiries are likely slipping through before a conversation even starts. Run the audit to see what to fix first.";
+        } else if (score <= 5) {
+          checklistScoreNote.textContent = "You have basic habits in place, but manual gaps remain. The Growth Audit will pinpoint your highest-value fix.";
+        } else {
+          checklistScoreNote.textContent = "Strong enquiry discipline. Use the Growth Audit to check whether your website and search visibility match.";
+        }
+      }
+    }
+
+    checklistRoot.innerHTML = CHECKLIST_ITEMS.map(
+      (q, i) => `
+      <label class="checklist-row">
+        <input type="checkbox" data-check-idx="${i}" />
+        <span>${q}</span>
+      </label>
+    `
+    ).join("");
+
+    checklistRoot.addEventListener("change", (e) => {
+      const input = e.target;
+      if (!input.matches("input[data-check-idx]")) return;
+      const idx = Number(input.getAttribute("data-check-idx"));
+      checkedState[idx] = input.checked;
+      updateChecklistScore();
+    });
+  }
 });

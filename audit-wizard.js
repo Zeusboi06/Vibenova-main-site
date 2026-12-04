@@ -250,6 +250,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       clearDraft();
 
+      if (root.dataset.inlineResults === "true" && data.session) {
+        isSubmitting = false;
+        renderInlineResults(data);
+        return;
+      }
+
       const targetPath = `/audit/results/${encodeURIComponent(data.auditId)}?t=${encodeURIComponent(data.resultToken)}`;
       window.location.assign(targetPath);
     } catch (err) {
@@ -257,6 +263,51 @@ document.addEventListener("DOMContentLoaded", () => {
       errorMsg = err.message || "Something went wrong saving your audit. Please retry.";
       render();
     }
+  }
+
+  function renderInlineResults(data) {
+    const s = data.session;
+    const wins = Array.isArray(s.quick_wins) ? s.quick_wins : [];
+    const resultsHref = `/audit/results/${encodeURIComponent(data.auditId)}?t=${encodeURIComponent(data.resultToken)}`;
+    const waHref = data.whatsappDraftUrl || "https://wa.me/916363609485";
+
+    root.innerHTML = `
+      <div class="wizard-card">
+        <div class="wizard-meta">
+          <span class="wizard-step-label">Growth Snapshot Ready</span>
+          <span class="wizard-pct">${s.overall_score}/100</span>
+        </div>
+        <h3 class="wizard-question" style="margin-bottom:0.5rem;">${s.maturity_band}</h3>
+        <p style="color:var(--text-muted-light);font-size:0.9rem;margin-bottom:1.15rem;">${s.band_message || ""}</p>
+
+        <div class="audit-teaser-pillars" style="margin-bottom:1rem;">
+          <div class="audit-teaser-pill"><span>${s.website_score}/3</span>Website &amp; Conversion</div>
+          <div class="audit-teaser-pill"><span>${s.search_score}/3</span>Search &amp; Visibility</div>
+          <div class="audit-teaser-pill"><span>${s.social_score}/3</span>Content &amp; Social</div>
+          <div class="audit-teaser-pill"><span>${s.enquiries_score}/3</span>Enquiry Handling</div>
+        </div>
+
+        <div class="gap-callout" style="margin-bottom:1rem;">
+          <strong>Biggest gap: ${s.biggest_gap}</strong>
+          <ul style="margin:0.5rem 0 0 1.1rem;color:var(--text-muted-light);font-size:0.86rem;display:grid;gap:0.35rem;">
+            ${wins.map((w) => `<li>${w}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div style="display:grid;gap:0.65rem;">
+          <a href="${resultsHref}" class="btn btn-gold btn-full">Get My Detailed Report &rarr;</a>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-full" data-track="whatsapp_click" data-location="inline_audit_result">Send My Audit to WhatsApp</a>
+          <button type="button" class="score-explain-btn" id="inline-retake-btn" style="text-align:center;color:var(--text-muted-light);">Retake audit</button>
+        </div>
+        <p class="wizard-footnote">Self-reported Growth Snapshot &bull; Not a guarantee of business performance</p>
+      </div>
+    `;
+
+    document.getElementById("inline-retake-btn")?.addEventListener("click", () => {
+      state = structuredClone(defaultDraft);
+      saveDraft();
+      render();
+    });
   }
 
   function bindEvents(stepDef) {

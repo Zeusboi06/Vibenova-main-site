@@ -84,7 +84,7 @@
         <a href="/resources" class="nav-link">Resources</a>
         <a href="/about" class="nav-link">About</a>
         <a href="/contact" class="nav-link">Contact</a>
-        <a href="/audit" class="btn btn-gold btn-sm nav-cta" data-track="nav_cta">Free Growth Audit</a>
+        <a href="#audit" class="btn btn-gold btn-sm nav-cta" data-track="nav_cta">Get your free growth audit</a>
       </nav>
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
@@ -96,14 +96,14 @@
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow" data-ab-generic="Digital Growth Systems" data-ab-niche="Digital Growth for Automotive Studios">Digital Growth Systems</p>
-          <h1 class="hero-headline" data-ab-generic="Your business deserves to be <em>found.</em>" data-ab-niche="Your automotive studio deserves to be <em>found.</em>">
-            Your business deserves to be <em>found.</em>
+          <h1 class="hero-headline" data-ab-generic="Get your local service, hospitality, or product business <em>found</em>—and turn enquiries into action." data-ab-niche="Get your automotive studio <em>found</em>—and turn enquiries into action.">
+            Get your local service, hospitality, or product business <em>found</em>—and turn enquiries into action.
           </h1>
-          <p class="hero-sub" data-ab-generic="VibeNova builds websites, content systems, local visibility, search growth, and automations that help businesses turn attention into action." data-ab-niche="VibeNova builds websites, Google visibility, content systems, and WhatsApp lead workflows for independent automotive studios and aftermarket brands in Bengaluru.">
-            VibeNova builds websites, content systems, local visibility, search growth, and automations that help businesses turn attention into action.
+          <p class="hero-sub" data-ab-generic="Start with a free 90-second Growth Audit. VibeNova builds websites, local search visibility, content systems, and WhatsApp lead workflows that turn attention into booked work." data-ab-niche="Start with a free 90-second Growth Audit. VibeNova builds websites, Google visibility, content systems, and WhatsApp lead workflows for automotive studios in Bengaluru.">
+            Start with a free 90-second Growth Audit. VibeNova builds websites, local search visibility, content systems, and WhatsApp lead workflows that turn attention into booked work.
           </p>
           <div class="hero-actions">
-            <a href="/audit" class="btn btn-gold btn-magnetic" data-track="hero_cta">Request a Free Growth Audit <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="#audit" class="btn btn-gold btn-magnetic" data-track="hero_cta">Get your free growth audit <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
             <a href="#pricing" class="btn btn-outline-light">See Starting Prices</a>
           </div>
         </div>
@@ -188,53 +188,80 @@
       </div>
     </section>
 
-    <!-- 3. Services Overview -->
+    <!-- 3. Services Overview (Outcome Bundles + Goal Selector) -->
     <section class="services section-dark" id="services">
       <div class="container">
         <div class="section-header reveal">
           <p class="eyebrow">Services</p>
           <h2>Everything your business needs to be easier to find and easier to <em>choose.</em></h2>
+          <div class="goal-selector" role="group" aria-label="Choose your primary goal">
+            <span class="goal-selector-label">What is your main goal?</span>
+            <a href="#bundle-get-found" class="goal-chip" data-goal-target="bundle-get-found">Get found</a>
+            <a href="#bundle-turn-enquiries" class="goal-chip" data-goal-target="bundle-turn-enquiries">Turn enquiries into action</a>
+            <a href="#bundle-keep-customers" class="goal-chip" data-goal-target="bundle-keep-customers">Keep customers coming back</a>
+          </div>
         </div>
 
-        <div class="services-grid reveal-stagger">
-          <article class="card card-dark card-glow reveal">
-            <h3>Websites</h3>
-            <p>Conversion-focused websites built for clarity, speed, mobile responsiveness, and effortless customer action.</p>
-            <div class="service-card-links">
-              <a href="/services/website-design-bengaluru" class="text-link">Website design <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="#pricing" class="text-link" data-pricing-target="websites">See pricing <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+        <div class="service-bundles-grid reveal-stagger">
+          <!-- Bundle 1: Get found -->
+          <div class="service-bundle card-glow reveal" id="bundle-get-found">
+            <span class="bundle-tag">01 &middot; Get found</span>
+            <div class="bundle-items">
+              <article class="bundle-service">
+                <h3>Local Growth &amp; Search</h3>
+                <p>Google Business Profile optimisation, local citations, and search foundations that help nearby customers discover you.</p>
+                <div class="service-card-links">
+                  <a href="/services/local-seo-bengaluru" class="text-link">Local SEO <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                  <a href="#pricing" class="text-link" data-pricing-target="local">See pricing <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
+              <article class="bundle-service">
+                <h3>Websites</h3>
+                <p>Conversion-focused websites built for clarity, speed, mobile responsiveness, and effortless customer action.</p>
+                <div class="service-card-links">
+                  <a href="/services/website-design-bengaluru" class="text-link">Website design <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                  <a href="#pricing" class="text-link" data-pricing-target="websites">See pricing <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
 
-          <article class="card card-dark card-glow reveal">
-            <h3>Social Media Marketing</h3>
-            <p>Structured content systems, reels, and consistent brand presence designed to build trust and keep your business top of mind.</p>
-            <div class="service-card-links">
-              <a href="/services/social-media-content-bengaluru" class="text-link">Content systems <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="#pricing" class="text-link" data-pricing-target="social">See pricing <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+          <!-- Bundle 2: Turn enquiries into action -->
+          <div class="service-bundle card-glow reveal" id="bundle-turn-enquiries">
+            <span class="bundle-tag">02 &middot; Turn enquiries into action</span>
+            <div class="bundle-items">
+              <article class="bundle-service">
+                <h3>Business Setups &amp; Automations</h3>
+                <p>Connected lead routing, WhatsApp workflows, CRM integrations, and booking systems that prevent enquiries from falling through.</p>
+                <div class="service-card-links">
+                  <a href="#enquiry" class="text-link">Discuss a workflow <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                  <a href="/resources/whatsapp-enquiry-handling-guide" class="text-link">Enquiry guide <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
+              <article class="bundle-service">
+                <h3>Growth Audits &amp; Strategy</h3>
+                <p>A practical review of your website, search presence, and customer journey to pinpoint what is holding growth back and what to fix first.</p>
+                <div class="service-card-links">
+                  <a href="#audit" class="text-link">Get your free growth audit <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
             </div>
-          </article>
+          </div>
 
-          <article class="card card-dark card-glow reveal">
-            <h3>Local Growth &amp; Search</h3>
-            <p>Google Business Profile optimisation, local citations, and search foundations that help nearby customers discover you.</p>
-            <div class="service-card-links">
-              <a href="/services/local-seo-bengaluru" class="text-link">Local SEO <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
-              <a href="#pricing" class="text-link" data-pricing-target="local">See pricing <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+          <!-- Bundle 3: Keep customers coming back -->
+          <div class="service-bundle card-glow reveal" id="bundle-keep-customers">
+            <span class="bundle-tag">03 &middot; Keep customers coming back</span>
+            <div class="bundle-items">
+              <article class="bundle-service">
+                <h3>Social Media Marketing</h3>
+                <p>Structured content systems, reels, and consistent brand presence designed to build trust and keep your business top of mind.</p>
+                <div class="service-card-links">
+                  <a href="/services/social-media-content-bengaluru" class="text-link">Content systems <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                  <a href="#pricing" class="text-link" data-pricing-target="social">See pricing <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+              </article>
             </div>
-          </article>
-
-          <article class="card card-dark card-glow reveal">
-            <h3>Business Setups &amp; Automations</h3>
-            <p>Connected lead routing, WhatsApp workflows, CRM integrations, and booking systems that prevent enquiries from falling through.</p>
-            <a href="#enquiry" class="text-link">Discuss a workflow <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
-
-          <article class="card card-dark card-dark-wide card-glow reveal">
-            <h3>Growth Audits &amp; Strategy</h3>
-            <p>A practical review of your website, search presence, and customer journey to pinpoint what is holding growth back and what to fix first.</p>
-            <a href="/audit" class="text-link">Request a free growth audit <span class="link-arrow" aria-hidden="true">&rarr;</span></a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -396,6 +423,28 @@
           <p class="eyebrow">Pricing</p>
           <h2>Clear starting prices. Final scope built around your <em>business.</em></h2>
           <p class="section-sub">Every engagement is scoped after discovery. The figures below show typical starting investments.</p>
+        </div>
+
+        <!-- Visible Starting Price Range Summary -->
+        <div class="pricing-overview-strip reveal">
+          <div class="pricing-overview-card">
+            <span class="pricing-overview-label">Growth Audit</span>
+            <strong class="pricing-overview-val">Free (₹0)</strong>
+            <p>Instant 4-pillar snapshot on this page.</p>
+          </div>
+          <div class="pricing-overview-card">
+            <span class="pricing-overview-label">Monthly Retainer Range</span>
+            <strong class="pricing-overview-val">₹8,000–₹45,000/mo</strong>
+            <p>GBP from ₹8,000/mo; Social from ₹12,000/mo. One-time sites from ₹12,000.</p>
+          </div>
+          <div class="pricing-overview-card">
+            <span class="pricing-overview-label">Ad Spend</span>
+            <strong class="pricing-overview-val">Direct to Google / Meta</strong>
+            <p>Paid directly to the ad platform, not included in retainer.</p>
+          </div>
+          <div class="pricing-overview-cta">
+            <a href="#audit" class="btn btn-gold btn-full">Get your free growth audit &rarr;</a>
+          </div>
         </div>
 
         <!-- Pricing Tabs -->
@@ -674,40 +723,94 @@
       </div>
     </section>
 
-    <!-- 9. Instant Growth Audit Teaser Section -->
+    <!-- 8b. WhatsApp Enquiry Walkthrough -->
+    <section class="subpage-section section-black" id="whatsapp-walkthrough">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">WhatsApp Enquiry Flow</p>
+          <h2>What happens after an enquiry <em>arrives.</em></h2>
+          <p class="section-sub">A simple, repeatable path so enquiries do not sit unread.</p>
+        </div>
+        <div class="grid-4 reveal-stagger">
+          <article class="process-step reveal">
+            <div class="step-num">01</div>
+            <h3>Enquiry arrives on WhatsApp</h3>
+            <p>A visitor taps WhatsApp from your website, Google profile, or Instagram bio.</p>
+          </article>
+          <article class="process-step reveal">
+            <div class="step-num">02</div>
+            <h3>VibeNova replies and qualifies</h3>
+            <p>VibeNova replies [CONFIRM: reply time] and asks a few short qualifying questions.</p>
+          </article>
+          <article class="process-step reveal">
+            <div class="step-num">03</div>
+            <h3>Call or audit is booked</h3>
+            <p>Qualified enquiries move to a scheduled call or a tailored growth audit review.</p>
+          </article>
+          <article class="process-step reveal">
+            <div class="step-num">04</div>
+            <h3>Reminders &amp; follow-ups sent</h3>
+            <p>Structured reminders and follow-ups keep open conversations from going cold.</p>
+          </article>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="https://wa.me/916363609485" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light" data-location="whatsapp_walkthrough" data-track="whatsapp_click">Message VibeNova on WhatsApp &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8c. Self-Serve Enquiry Checklist (In-Memory Only) -->
+    <section class="subpage-section section-cream" id="enquiry-checklist">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow eyebrow-dark">Self-Serve Checklist</p>
+          <h2>How well do you handle <em>enquiries?</em></h2>
+          <p class="section-sub">Check every item your business already does consistently. Nothing is saved or sent—your score updates live below.</p>
+        </div>
+
+        <div class="checklist-interactive-wrap">
+          <div class="checklist-questions" id="enquiry-checklist-root" role="group" aria-label="Enquiry handling self-check"></div>
+          <div class="checklist-score-panel card-dark">
+            <span class="contact-label">LIVE CHECKLIST SCORE</span>
+            <div class="checklist-score-num"><span id="checklist-score-val">0</span><small>/8</small></div>
+            <p id="checklist-score-note" style="color:var(--text-muted-light);font-size:0.92rem;margin:0.75rem 0 1.25rem;">
+              Tick the items you already have in place to see where enquiries may be slipping through.
+            </p>
+            <a href="#audit" class="btn btn-gold btn-full">Get your free growth audit &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Instant Growth Audit Section (On-Page, No Reload) -->
     <section class="audit section-gold" id="audit">
       <div class="container audit-grid">
         <div class="audit-info">
           <p class="eyebrow eyebrow-gold-dark">VibeNova Growth Audit</p>
-          <h2>See what is holding your digital growth <em>back.</em></h2>
+          <h2>Get your free growth <em>audit.</em></h2>
           <p class="audit-copy">
-            Get an instant snapshot of your website, search visibility, content and enquiry flow in around 90 seconds.
+            Answer six quick questions right here and see your instant snapshot without a page reload—no email needed to view your score.
           </p>
-          <ul class="audit-bullets">
-            <li>Takes around 90 seconds</li>
-            <li>Instant four-pillar snapshot &amp; top three quick wins</li>
-            <li>No email needed to see your initial result</li>
-            <li>Optional detailed review from VibeNova</li>
-          </ul>
-          <div style="margin-top:1.75rem;">
-            <a href="/audit" class="btn btn-black" data-track="audit_teaser_cta">Start Free Growth Audit &rarr;</a>
+          <div class="what-you-get-box">
+            <strong>What you get:</strong>
+            <ul class="audit-bullets">
+              <li>Website and conversion snapshot</li>
+              <li>Search and local visibility snapshot</li>
+              <li>Content and social snapshot</li>
+              <li>Enquiry-handling snapshot</li>
+              <li>Biggest gap with next steps</li>
+            </ul>
           </div>
         </div>
 
-        <div class="audit-teaser-card card-dark card-glow" id="audit-card">
-          <span class="contact-label">4-PILLAR SNAPSHOT</span>
-          <h3>Score your digital foundation before adding more spend.</h3>
-          <p class="audit-teaser-copy">
-            Answer six practical questions and see your readiness score out of 100 across the four systems that turn attention into enquiries:
-          </p>
-          <div class="audit-teaser-pillars">
-            <div class="audit-teaser-pill"><span>01</span>Website &amp; Conversion</div>
-            <div class="audit-teaser-pill"><span>02</span>Search &amp; Visibility</div>
-            <div class="audit-teaser-pill"><span>03</span>Content &amp; Social</div>
-            <div class="audit-teaser-pill"><span>04</span>Enquiry Handling</div>
-          </div>
-          <a href="/audit" class="btn btn-gold btn-full" data-track="audit_teaser_card_cta">Start Free Growth Audit &rarr;</a>
-          <p class="audit-teaser-note">Self-reported Growth Snapshot &bull; Results appear immediately on screen</p>
+        <div class="audit-wizard-shell" id="audit-wizard-root" data-inline-results="true" data-clarity-mask="true">
+          <noscript>
+            <div class="noscript-audit">
+              <h3>JavaScript is turned off</h3>
+              <p>Enable JavaScript to run the instant audit on this page, or message VibeNova on WhatsApp.</p>
+              <a href="https://wa.me/916363609485" class="btn btn-black">Message on WhatsApp</a>
+            </div>
+          </noscript>
         </div>
       </div>
     </section>
@@ -717,7 +820,7 @@
         <h2>Ready to make your business easier to <em>find?</em></h2>
         <p>Start with a practical review of what customers see today — and what should happen next.</p>
         <div class="final-cta-actions">
-          <a href="/audit" class="btn btn-gold">Request a Free Growth Audit</a>
+          <a href="#audit" class="btn btn-gold">Get your free growth audit &rarr;</a>
           <a href="https://wa.me/916363609485?text=Hi%20VibeNova%2C%20I%20would%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">Talk About a Project</a>
         </div>
       </div>
@@ -861,5 +964,6 @@
   <script src="layout.js" defer></script>
   <script src="script.js" defer></script>
   <script src="motion.js" defer></script>
+  <script src="audit-wizard.js" defer></script>
 </body>
 </html>
