@@ -2998,3 +2998,92 @@ section {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   SEO CONTENT ARCHITECTURE — Diagrams, TOC, Decision Trees & Matrices
+   ========================================================================== */
+.toc-box {
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-card-cream);
+  border: 1px solid var(--border-cream);
+  border-radius: var(--radius-md);
+}
+
+.toc-box h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gold-deep);
+  margin-bottom: 0.75rem;
+}
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.toc-list a {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.toc-list a:hover {
+  color: var(--gold-deep);
+  text-decoration: underline;
+}
+
+.seo-diagram-card {
+  margin: 1.75rem 0;
+  padding: 1.5rem;
+  background: var(--bg-card-dark);
+  color: var(--text-light);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-lg);
+}
+
+.seo-diagram-card h3 {
+  color: var(--gold-bright);
+  font-size: 1.05rem;
+  margin-bottom: 0.85rem;
+}
+
+.decision-tree {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.decision-node {
+  padding: 1.15rem 1.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-md);
+}
+
+.decision-node strong {
+  display: block;
+  color: var(--gold-bright);
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.decision-node span {
+  font-size: 0.92rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 720px) {
+  .decision-tree {
+    grid-template-columns: 1fr;
+  }
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
